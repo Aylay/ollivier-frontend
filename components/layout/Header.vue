@@ -45,18 +45,24 @@ function scrollToForm () {
       <div class="flex flex-col gap-4 max-lg:items-center">
         <div
           class="flex gap-4 items-center"
+          v-if="content.tel1 || content.tel2"
         >
           <PhoneIcon class="h-auto w-6 text-science-blue" />
           <NuxtLink
+            v-if="content.tel1"
             :to="'tel:+33' + content.tel1"
             class="text-white font-heebo font-medium text-[1.6rem] leading-8 tracking-wide"
           >
             {{ displayTel(content.tel1) }}
           </NuxtLink>
-          <span class="text-science-blue font-heebo font-medium text-[1.6rem] leading-8 tracking-wide">
+          <span
+            v-if="content.tel1 && content.tel2"
+            class="text-science-blue font-heebo font-medium text-[1.6rem] leading-8 tracking-wide"
+          >
             |
           </span>
           <NuxtLink
+            v-if="content.tel2"
             :to="'tel:+33' + content.tel2"
             class="text-white font-heebo font-medium text-[1.6rem] leading-8 tracking-wide"
           >
